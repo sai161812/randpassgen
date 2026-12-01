@@ -25,6 +25,9 @@ def main(argv=None):
     try:
         length = args.length if args.length is not None else int(input("Enter the length of your password: "))
         password = generate_password(length)
+    except KeyboardInterrupt:
+        print("\nCancelled.", file=sys.stderr)
+        return 130
     except (ValueError, EOFError) as error:
         print(f"Error: {error or 'No password length provided.'}", file=sys.stderr)
         return 2
